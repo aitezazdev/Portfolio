@@ -158,3 +158,10 @@ Tested home and project pages at 320, 360, 375, 390, 412 and 430 wide phones, ph
 - New component src/components/canvas/AitezazPortrait.tsx and the server route src/app/portrait/map/route.ts. The portrait frame is 4:5 on mobile.
 - Portrait retuned: tighter off-center crop, hard side light so half the face falls into shadow, and the shirt now fades into black.
 - Privacy: the photo is git-ignored and never sent to browsers. The route /portrait/map reads it from a private Vercel Blob (or the local `portrait/photo.webp`), does the tone mapping and pixel pattern on the server and returns only a 150 column bitmap of dots. The client draws that bitmap.
+
+## Round 14: Editorial counter loader
+
+- The loader is built around real loading, not a timer. Progress is the sum of four real stages: fonts ready (20), page load (40), first view images decoded (10) and the portrait map fetched (30, which also warms the About section). A short floor keeps it from flashing on fast connections, it stretches while something is slow, it speeds up once everything is done so it never hangs near the end, and a hard cap of 4.8 seconds guarantees it always finishes.
+- Layout: your name sits small at the top like a masthead, a huge counter sits bottom left with a small caption that names the stage that is really loading, and the halftone sun at the bottom resolves into the hero sun as the number climbs.
+- At 100 the counter drops away and the name scales up and glides to exactly where the hero name sits, then the hero takes over.
+- It is about 1.5 seconds on a fast connection, plus a 1.3 second exit. Full on a first visit, quick after 12 hours, skipped within 12 hours and for reduced motion. No canvas, no sound.

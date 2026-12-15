@@ -8,7 +8,7 @@ The personal portfolio of [**Aitezaz Sikandar**](https://github.com/aitezazdev),
 
 ## Features
 
-- **Katana intro loader:** a short cinematic intro where a blade cuts the screen open. It plays in full on a first visit, runs a quicker version after a while, and is skipped for people who prefer reduced motion.
+- **Editorial counter intro loader:** a huge counter driven by real loading (fonts, page, images and the portrait map) with a halftone sun that resolves into the hero sun, then the name glides into the hero position. Quick on later visits, skipped for reduced motion.
 - **Smooth scroll and motion:** Lenis scrolling with GSAP ScrollTrigger reveals, pinned sections and a cursor-reactive hero name.
 - **Projects:** a numbered project list on desktop and a stacking card layout on mobile, with a case study page for every project at `/projects/[slug]`.
 - **Contact form:** emails delivered through Resend, with Gmail SMTP as a fallback, plus input validation and rate limiting. In development without credentials, messages are saved to `messages.txt`.
