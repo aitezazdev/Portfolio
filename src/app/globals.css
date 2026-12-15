@@ -250,7 +250,10 @@ body.cursor-disabled * {
 
 :root{--font-geist-sans:'Geist Variable';--font-geist-mono:'Geist Mono Variable';--font-fraunces:'Fraunces Variable';}
 
-html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; background: #0C0B0A; }
+.ld-dots { position: absolute; width: 78vmax; height: 78vmax; left: 50%; bottom: -74vmax; margin-left: -39vmax; -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 0%, #000 34%, transparent 70%); mask-image: radial-gradient(circle at 50% 38%, #000 0%, #000 34%, transparent 70%); pointer-events: none; }
+.ld-dots i { position: absolute; inset: -30%; transform: rotate(45deg); background-image: radial-gradient(circle, #FF4D2E 0 36%, transparent 40%); }
+@media (max-width: 767px) { .ld-dots { bottom: -62vmax; } }
+html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; background: #F3EEE5; }
 
 @font-face {
   font-family: 'Nastaliq Name';
